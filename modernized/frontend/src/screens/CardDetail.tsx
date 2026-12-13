@@ -14,7 +14,7 @@ export default function CardDetail() {
   const card = params.get('card') ?? '';
   const [acctIn, setAcctIn] = useState(acct);
   const [cardIn, setCardIn] = useState(card);
-  const { msg, error } = useScreenMessage();
+  const { msg, error, clear } = useScreenMessage();
   const { back } = useXctl();
 
   const detail = useQuery({ queryKey: ['card', card, acct], queryFn: () => CardDemoApi.card(card, acct), enabled: !!card && !!acct });
@@ -24,6 +24,7 @@ export default function CardDetail() {
     if (a) return error(a, 'accountId');
     const c = editCardNumber(cardIn);
     if (c) return error(c, 'cardNumber');
+    clear();
     setParams({ acct: acctIn.trim(), card: cardIn.trim() });
   };
 

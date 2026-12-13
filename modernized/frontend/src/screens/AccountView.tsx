@@ -13,7 +13,7 @@ export default function AccountView() {
   const [params, setParams] = useSearchParams();
   const [input, setInput] = useState(params.get('acct') ?? '');
   const acct = params.get('acct') ?? '';
-  const { msg, error } = useScreenMessage();
+  const { msg, error, clear } = useScreenMessage();
   const { back } = useXctl();
 
   const account = useQuery({
@@ -25,6 +25,7 @@ export default function AccountView() {
   const enter = () => {
     const err = editAccountId(input);
     if (err) return error(err, 'accountId');
+    clear();
     setParams({ acct: input.trim() });
   };
 
