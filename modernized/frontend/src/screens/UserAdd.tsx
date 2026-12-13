@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { CardDemoApi } from '../api/endpoints';
 import { Field, Screen } from '../components/Screen';
@@ -13,9 +13,10 @@ export default function UserAdd() {
   const [f, setF] = useState(EMPTY);
   const { msg, error, success, fromError, clear } = useScreenMessage();
   const { back, menu } = useXctl();
+  const queryClient = useQueryClient();
   const add = useMutation({
     mutationFn: () => CardDemoApi.addUser(f),
-    onSuccess: (r) => { setF(EMPTY); success(r.message ?? 'User added'); },
+    onSuccess: (r) => { queryClient.invalidateQueries({ queryKey: ['users'] }); setF(EMPTY); success(r.message ?? 'User added'); },
     onError: fromError,
   });
   const enter = () => {

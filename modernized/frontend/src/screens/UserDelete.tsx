@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CardDemoApi } from '../api/endpoints';
@@ -14,6 +14,7 @@ export default function UserDelete() {
   const [user, setUser] = useState<UserView | null>(null);
   const { msg, error, info, success, fromError, clear } = useScreenMessage();
   const { back, menu } = useXctl();
+  const queryClient = useQueryClient();
 
   const fetchUser = useMutation({
     mutationFn: (id: string) => CardDemoApi.user(id),
@@ -22,7 +23,7 @@ export default function UserDelete() {
   });
   const del = useMutation({
     mutationFn: () => CardDemoApi.deleteUser(user!.userId),
-    onSuccess: (r) => { setUser(null); setUserId(''); success(r.message ?? 'User deleted'); },
+    onSuccess: (r) => { queryClient.invalidateQueries({ queryKey: ['users'] }); setUser(null); setUserId(''); success(r.message ?? 'User deleted'); },
     onError: fromError,
   });
   useEffect(() => {

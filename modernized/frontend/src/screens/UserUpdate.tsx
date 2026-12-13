@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CardDemoApi } from '../api/endpoints';
@@ -17,6 +17,7 @@ export default function UserUpdate() {
   const [f, setF] = useState(EMPTY);
   const { msg, error, info, success, fromError, clear } = useScreenMessage();
   const { back, menu } = useXctl();
+  const queryClient = useQueryClient();
 
   const fetchUser = useMutation({
     mutationFn: (id: string) => CardDemoApi.user(id),
@@ -29,7 +30,7 @@ export default function UserUpdate() {
   });
   const save = useMutation({
     mutationFn: () => CardDemoApi.updateUser(loaded, f),
-    onSuccess: (r) => success(r.message ?? 'User updated'),
+    onSuccess: (r) => { queryClient.invalidateQueries({ queryKey: ['users'] }); success(r.message ?? 'User updated'); },
     onError: fromError,
   });
 
@@ -43,19 +44,20 @@ export default function UserUpdate() {
     if (!userId.trim()) return error('User ID can NOT be empty...', 'userId');
     fetchUser.mutate(userId.trim().toUpperCase());
   };
-  const f5 = () => {
+  const f5 = (exit = false) => {
     if (!loaded) return error('User ID can NOT be empty...', 'userId');
     if (userId.trim().toUpperCase() !== loaded) return error('Press ENTER to fetch the user before saving ...', 'userId');
     const err = editUser(f);
     if (err) return error(err.message, err.field);
-    save.mutate();
+    save.mutate(undefined, exit ? { onSuccess: () => back('/CA00') } : undefined);
   };
+  const f3 = () => (loaded ? f5(true) : back('/CA00'));
   const set = (k: keyof typeof EMPTY) => (v: string) => setF((p) => ({ ...p, [k]: v }));
   const e = (k: string) => msg.field === k;
   return (
     <Screen tranId="CU02" program="COUSR02C" title="Update User" keys="ENTER=Fetch  F3=Save&Exit  F4=Clear  F5=Save  F12=Cancel"
       message={msg.text} messageType={msg.type} onEnter={enter}
-      onKey={{ F3: () => back('/CA00'), F4: () => { setUserId(''); setLoaded(''); setF(EMPTY); clear(); }, F5: f5, F12: () => menu() }}>
+      onKey={{ F3: f3, F4: () => { setUserId(''); setLoaded(''); setF(EMPTY); clear(); }, F5: () => f5(), F12: () => menu() }}>
       <Field label="Enter User ID:" name="userId" value={userId} onChange={setUserId} length={8} autoFocus upper error={e('userId')} />
       <hr style={{ borderColor: '#333', width: '100%' }} />
       <span className="inline">
