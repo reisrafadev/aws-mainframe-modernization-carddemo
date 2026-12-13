@@ -15,6 +15,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * Runs the legacy data migration at start-up when the database is empty (or when forced), and can
@@ -30,13 +31,15 @@ public class DataImportRunner implements ApplicationRunner {
     private final CardDemoProperties properties;
     private final BatchJobService batchJobs;
     private final ConfigurableApplicationContext context;
+    private final TransactionTemplate transaction;
 
     public DataImportRunner(LegacyDataImporter importer, CardDemoProperties properties, BatchJobService batchJobs,
-                            ConfigurableApplicationContext context) {
+                            ConfigurableApplicationContext context, TransactionTemplate transaction) {
         this.importer = importer;
         this.properties = properties;
         this.batchJobs = batchJobs;
         this.context = context;
+        this.transaction = transaction;
     }
 
     @Override
@@ -63,14 +66,17 @@ public class DataImportRunner implements ApplicationRunner {
             log.warn("Legacy data directory {} not found, skipping import", ascii.toAbsolutePath());
             return Map.of();
         }
-        if (cfg.force()) {
-            importer.clear();
-        }
-        Map<String, Integer> counts = switch (source) {
-            case "ebcdic" -> importer.importEbcdic(Path.of(cfg.exportFile()).getParent(), usrsec);
-            case "export" -> importer.importExport(Path.of(cfg.exportFile()), ascii, usrsec);
-            default -> importer.importAscii(ascii, usrsec);
-        };
+        // Clear and reload in one transaction so a failed replacement keeps the previous data.
+        Map<String, Integer> counts = transaction.execute(status -> {
+            if (cfg.force()) {
+                importer.clear();
+            }
+            return switch (source) {
+                case "ebcdic" -> importer.importEbcdic(Path.of(cfg.exportFile()).getParent(), usrsec);
+                case "export" -> importer.importExport(Path.of(cfg.exportFile()), ascii, usrsec);
+                default -> importer.importAscii(ascii, usrsec);
+            };
+        });
         log.info("Legacy data imported from {}: {}", source, counts);
         if (cfg.postDailyTransactions() && !"export".equals(source)) {
             var execution = batchJobs.launch(BatchJobs.TRANSACTION_POSTING, Map.of());
