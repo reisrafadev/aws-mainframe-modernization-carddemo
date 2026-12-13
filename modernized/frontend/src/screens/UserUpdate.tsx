@@ -45,6 +45,7 @@ export default function UserUpdate() {
   };
   const f5 = () => {
     if (!loaded) return error('User ID can NOT be empty...', 'userId');
+    if (userId.trim().toUpperCase() !== loaded) return error('Press ENTER to fetch the user before saving ...', 'userId');
     const err = editUser(f);
     if (err) return error(err.message, err.field);
     save.mutate();

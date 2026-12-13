@@ -41,7 +41,11 @@ export default function UserDelete() {
       onKey={{
         F3: () => back('/CA00'),
         F4: () => { setUserId(''); setUser(null); clear(); },
-        F5: () => (user ? del.mutate() : error('User ID can NOT be empty...', 'userId')),
+        F5: () => {
+          if (!user) return error('User ID can NOT be empty...', 'userId');
+          if (userId.trim().toUpperCase() !== user.userId) return error('Press ENTER to fetch the user before deleting ...', 'userId');
+          del.mutate();
+        },
         F12: () => menu(),
       }}>
       <Field label="Enter User ID:" name="userId" value={userId} onChange={setUserId} length={8} autoFocus upper error={msg.field === 'userId'} />

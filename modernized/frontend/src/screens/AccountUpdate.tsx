@@ -199,7 +199,7 @@ export default function AccountUpdate() {
       }}
     >
       <div className="center">
-        <Field label="Account Number :" name="accountId" value={input} onChange={setInput} length={11} autoFocus error={e('accountId')} />
+        <Field label="Account Number :" name="accountId" value={input} onChange={(v) => { setInput(v); setValidated(false); }} length={11} autoFocus error={e('accountId')} />
       </div>
       {form && (
         <>

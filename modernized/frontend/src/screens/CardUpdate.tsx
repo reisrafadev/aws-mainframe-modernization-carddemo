@@ -84,8 +84,8 @@ export default function CardUpdate() {
         ...(validated ? { F5: () => save.mutate() } : {}),
         F12: () => { if (detail.data?.data) setForm(toForm(detail.data.data)); setValidated(false); info('Changes cancelled'); },
       }}>
-      <Field label="Account Number    :" name="accountId" value={acctIn} onChange={setAcctIn} length={11} autoFocus error={e('accountId')} />
-      <Field label="Card Number       :" name="cardNumber" value={cardIn} onChange={setCardIn} length={16} error={e('cardNumber')} />
+      <Field label="Account Number    :" name="accountId" value={acctIn} onChange={(v) => { setAcctIn(v); setValidated(false); }} length={11} autoFocus error={e('accountId')} />
+      <Field label="Card Number       :" name="cardNumber" value={cardIn} onChange={(v) => { setCardIn(v); setValidated(false); }} length={16} error={e('cardNumber')} />
       {form && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 12 }}>
           <Field label="Name on card      :" name="embossedName" value={form.embossedName} onChange={(v) => set('embossedName', v)} length={50} error={e('embossedName')} />
