@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CardDemoApi } from '../api/endpoints';
 import type { AccountDetails, AccountUpdateRequest, DateParts, PhoneParts } from '../api/types';
@@ -96,6 +96,7 @@ export default function AccountUpdate() {
   const { msg, error, info, success, fromError } = useScreenMessage();
   const { back } = useXctl();
   const queryClient = useQueryClient();
+  const justSaved = useRef(false);
 
   const account = useQuery({ queryKey: ['account', acct], queryFn: () => CardDemoApi.account(acct), enabled: !!acct });
 
@@ -103,7 +104,8 @@ export default function AccountUpdate() {
     if (account.data?.data) {
       setForm(toRequest(account.data.data));
       setValidated(false);
-      info('Update account details presented above.');
+      if (justSaved.current) justSaved.current = false;
+      else info('Update account details presented above.');
     }
   }, [account.data, info]);
 
@@ -126,6 +128,7 @@ export default function AccountUpdate() {
   const save = useMutation({
     mutationFn: (r: AccountUpdateRequest) => CardDemoApi.updateAccount(acct, r),
     onSuccess: (r) => {
+      justSaved.current = true;
       queryClient.setQueryData(['account', acct], r);
       setForm(toRequest(r.data));
       setValidated(false);

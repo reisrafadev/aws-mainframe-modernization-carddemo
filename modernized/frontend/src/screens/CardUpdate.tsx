@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CardDemoApi } from '../api/endpoints';
 import type { CardDetails } from '../api/types';
@@ -28,13 +28,15 @@ export default function CardUpdate() {
   const { msg, error, info, success, fromError } = useScreenMessage();
   const { back } = useXctl();
   const queryClient = useQueryClient();
+  const justSaved = useRef(false);
 
   const detail = useQuery({ queryKey: ['card', card, acct], queryFn: () => CardDemoApi.card(card, acct), enabled: !!card && !!acct });
   useEffect(() => {
     if (detail.data?.data) {
       setForm(toForm(detail.data.data));
       setValidated(false);
-      info('Details of selected card shown above');
+      if (justSaved.current) justSaved.current = false;
+      else info('Details of selected card shown above');
     }
   }, [detail.data, info]);
   useEffect(() => {
@@ -50,6 +52,7 @@ export default function CardUpdate() {
   const save = useMutation({
     mutationFn: () => CardDemoApi.updateCard(card, body()),
     onSuccess: (r) => {
+      justSaved.current = true;
       queryClient.setQueryData(['card', card, acct], r);
       setValidated(false);
       success(r.message ?? 'Changes committed to database');
