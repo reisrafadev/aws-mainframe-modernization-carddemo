@@ -118,8 +118,13 @@ public class InterestCalculationService {
     /** 1300-B-WRITE-TX. */
     private void writeInterestTransaction(LocalDate parmDate, int suffix, Account account, CardXref xref,
                                           BigDecimal amount, LocalDateTime now) {
+        String tranId = parmDate.toString() + String.format("%06d", suffix);
+        if (transactions.existsById(tranId)) {
+            // CBACT04C abends on a duplicate TRANSACT key; failing here rolls back the whole run.
+            throw new IllegalStateException("Interest already calculated for " + parmDate + " (transaction " + tranId + " exists)");
+        }
         CardTransaction t = new CardTransaction();
-        t.setTranId(parmDate.toString() + String.format("%06d", suffix));
+        t.setTranId(tranId);
         t.setTranTypeCd("01");
         t.setTranCatCd(5);
         t.setSource("System");
