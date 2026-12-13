@@ -26,8 +26,8 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/carddemo
       DB_USER: carddemo
       DB_PASSWORD: ${DB_PASSWORD:-carddemo}
-      # Development-only default; set JWT_SECRET (Base64, >= 256 bits) for any shared environment.
-      JWT_SECRET: ${JWT_SECRET:-Q2FyZERlbW8tTW9kZXJuaXplZC1EZXYtT25seS1KV1QtU2VjcmV0LUtleS0yMDI2IQ==}
+      # Base64 HMAC key (>= 256 bits); empty = random key per backend start.
+      JWT_SECRET: ${JWT_SECRET:-}
       CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost:5173
       # ascii | ebcdic | export (ebcdic reads the *.PS files next to the export file)
       CARDDEMO_IMPORT_SOURCE: ${CARDDEMO_IMPORT_SOURCE:-ascii}

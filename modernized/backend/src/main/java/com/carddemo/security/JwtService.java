@@ -9,17 +9,27 @@ import io.jsonwebtoken.security.Keys;
 import java.time.Instant;
 import java.util.Date;
 import javax.crypto.SecretKey;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /** Issues and verifies the JWT that replaces the CICS COMMAREA user context (CDEMO-USER-ID / CDEMO-USER-TYPE). */
 @Service
 public class JwtService {
 
+    private static final Logger log = LoggerFactory.getLogger(JwtService.class);
+
     private final SecretKey key;
     private final long expirationMinutes;
 
     public JwtService(CardDemoProperties properties) {
-        this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(properties.security().jwtSecret()));
+        String secret = properties.security().jwtSecret();
+        if (secret == null || secret.isBlank()) {
+            log.warn("JWT_SECRET not set: using a random signing key, tokens will not survive a restart");
+            this.key = Jwts.SIG.HS384.key().build();
+        } else {
+            this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
+        }
         this.expirationMinutes = properties.security().jwtExpirationMinutes();
     }
 

@@ -49,7 +49,7 @@ Environment variables (see `backend/src/main/resources/application.yml`):
 | `CARDDEMO_IMPORT_FORCE` | `false` | Clear the business tables and reload on every start |
 | `CARDDEMO_IMPORT_POST_DAILY` | `true` | Run CBTRN02C posting after an ASCII/EBCDIC load |
 | `CARDDEMO_IMPORT_EXIT` | `false` | Exit after importing (one-shot migration run) |
-| `JWT_SECRET` | development key | Base64 HMAC key (≥ 256 bits); set it for any shared environment |
+| `JWT_SECRET` | random per start | Base64 HMAC key (≥ 256 bits); set it so tokens survive restarts |
 | `JWT_EXPIRATION_MINUTES` | `60` | Token lifetime |
 | `CARDDEMO_BATCH_SCHEDULING_ENABLED` | `true` | Enable the Spring Scheduler triggers |
 | `CRON_*` | nightly cycle | Cron expressions per job |
