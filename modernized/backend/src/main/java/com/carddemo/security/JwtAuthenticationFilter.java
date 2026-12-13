@@ -4,6 +4,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import com.carddemo.repository.UserSecurityRepository;
 import java.io.IOException;
 import java.util.List;
 import org.springframework.http.HttpHeaders;
@@ -17,9 +18,11 @@ import org.springframework.web.filter.OncePerRequestFilter;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
+    private final UserSecurityRepository users;
 
-    public JwtAuthenticationFilter(JwtService jwtService) {
+    public JwtAuthenticationFilter(JwtService jwtService, UserSecurityRepository users) {
         this.jwtService = jwtService;
+        this.users = users;
     }
 
     @Override
@@ -28,10 +31,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (header != null && header.startsWith("Bearer ")) {
             try {
-                CurrentUser user = jwtService.parse(header.substring(7));
-                String role = user.isAdmin() ? "ROLE_ADMIN" : "ROLE_USER";
-                var auth = new UsernamePasswordAuthenticationToken(user, null, List.of(new SimpleGrantedAuthority(role)));
-                SecurityContextHolder.getContext().setAuthentication(auth);
+                CurrentUser claims = jwtService.parse(header.substring(7));
+                // Role comes from USRSEC on every request so deleted or demoted users lose access immediately.
+                users.findById(claims.userId()).ifPresent(u -> {
+                    CurrentUser user = new CurrentUser(u.getUsrId(), u.getUsrType(), u.getFirstName(), u.getLastName());
+                    String role = user.isAdmin() ? "ROLE_ADMIN" : "ROLE_USER";
+                    var auth = new UsernamePasswordAuthenticationToken(user, null, List.of(new SimpleGrantedAuthority(role)));
+                    SecurityContextHolder.getContext().setAuthentication(auth);
+                });
             } catch (RuntimeException ex) {
                 SecurityContextHolder.clearContext();
             }
