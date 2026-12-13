@@ -84,7 +84,8 @@ public final class CobolCodec {
         return value;
     }
 
+    /** LOW-VALUES (X'00') become spaces: COBOL treats them as empty and PostgreSQL text cannot store NUL. */
     public static String ebcdic(byte[] data, int offset, int length) {
-        return new String(data, offset, length, EBCDIC);
+        return new String(data, offset, length, EBCDIC).replace('\u0000', ' ');
     }
 }

@@ -40,4 +40,10 @@ class CobolCodecTest {
                 (byte) 0xF1};
         assertThat(CobolCodec.ebcdic(text, 0, text.length)).isEqualTo("ADMIN001");
     }
+
+    @org.junit.jupiter.api.Test
+    void lowValuesDecodeAsSpaces() {
+        byte[] data = {(byte) 0xC1, 0x00, 0x00, (byte) 0xC2};
+        org.assertj.core.api.Assertions.assertThat(CobolCodec.ebcdic(data, 0, 4)).isEqualTo("A  B");
+    }
 }
