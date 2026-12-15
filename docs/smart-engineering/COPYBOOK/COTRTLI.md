@@ -1,0 +1,377 @@
+# COTRTLI
+<div class="badges">
+  <span class="badge"><strong>Tipo</strong>: <code>COPYBOOK</code></span>
+  <span class="badge"><strong>Fonte</strong>: <code>COTRTLI.cpy:1-500</code></span>
+  
+    
+    <span class="badge"><strong>Language</strong>: <code>COBOL</code></span>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  
+</div>
+
+ 
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  
+
+
+## Descrição
+Estrutura de dados de mapa CICS que define a interface de entrada e saída para a tela de controle de transações. Contém campos para exibição de informações do sistema (nome da transação, data, hora, programa), além de múltiplas linhas de seleção de tipos de transação com suas respectivas descrições e botões de função (F02, F03, F07, F08, F10). A estrutura suporta tanto dados de entrada (sufixo I) quanto atributos de controle de campo (comprimento, flag e atributos de apresentação).
+
+
+ 
+
+
+
+## Diagrama
+```mermaid
+classDiagram
+class CTRTLIAI {
+  TRNNAMEL: S9(4)
+  TRNNAMEF: X
+  TRNNAMEA: X
+  TRNNAMEI: X(4)
+  TITLE01L: S9(4)
+  TITLE01F: X
+  TITLE01A: X
+  TITLE01I: X(40)
+  CURDATEL: S9(4)
+  CURDATEF: X
+  CURDATEA: X
+  CURDATEI: X(8)
+  PGMNAMEL: S9(4)
+  PGMNAMEF: X
+  PGMNAMEA: X
+  PGMNAMEI: X(8)
+  TITLE02L: S9(4)
+  TITLE02F: X
+  TITLE02A: X
+  TITLE02I: X(40)
+  CURTIMEL: S9(4)
+  CURTIMEF: X
+  CURTIMEA: X
+  CURTIMEI: X(8)
+  PAGENOL: S9(4)
+  PAGENOF: X
+  PAGENOA: X
+  PAGENOI: X(3)
+  TRTYPEL: S9(4)
+  TRTYPEF: X
+  TRTYPEA: X
+  TRTYPEI: X(2)
+  TRDESCL: S9(4)
+  TRDESCF: X
+  TRDESCA: X
+  TRDESCI: X(50)
+  TRTSEL1L: S9(4)
+  TRTSEL1F: X
+  TRTSEL1A: X
+  TRTSEL1I: X(1)
+  TRTTYP1L: S9(4)
+  TRTTYP1F: X
+  TRTTYP1A: X
+  TRTTYP1I: X(2)
+  TRTYPD1L: S9(4)
+  TRTYPD1F: X
+  TRTYPD1A: X
+  TRTYPD1I: X(50)
+  TRTSEL2L: S9(4)
+  TRTSEL2F: X
+  TRTSEL2A: X
+  TRTSEL2I: X(1)
+  TRTTYP2L: S9(4)
+  TRTTYP2F: X
+  TRTTYP2A: X
+  TRTTYP2I: X(2)
+  TRTYPD2L: S9(4)
+  TRTYPD2F: X
+  TRTYPD2A: X
+  TRTYPD2I: X(50)
+  TRTSEL3L: S9(4)
+  TRTSEL3F: X
+  TRTSEL3A: X
+  TRTSEL3I: X(1)
+  TRTTYP3L: S9(4)
+  TRTTYP3F: X
+  TRTTYP3A: X
+  TRTTYP3I: X(2)
+  TRTYPD3L: S9(4)
+  TRTYPD3F: X
+  TRTYPD3A: X
+  TRTYPD3I: X(50)
+  TRTSEL4L: S9(4)
+  TRTSEL4F: X
+  TRTSEL4A: X
+  TRTSEL4I: X(1)
+  TRTTYP4L: S9(4)
+  TRTTYP4F: X
+  TRTTYP4A: X
+  TRTTYP4I: X(2)
+  TRTYPD4L: S9(4)
+  TRTYPD4F: X
+  TRTYPD4A: X
+  TRTYPD4I: X(50)
+  TRTSEL5L: S9(4)
+  TRTSEL5F: X
+  TRTSEL5A: X
+  TRTSEL5I: X(1)
+  TRTTYP5L: S9(4)
+  TRTTYP5F: X
+  TRTTYP5A: X
+  TRTTYP5I: X(2)
+  TRTYPD5L: S9(4)
+  TRTYPD5F: X
+  TRTYPD5A: X
+  TRTYPD5I: X(50)
+  TRTSEL6L: S9(4)
+  TRTSEL6F: X
+  TRTSEL6A: X
+  TRTSEL6I: X(1)
+  TRTTYP6L: S9(4)
+  TRTTYP6F: X
+  TRTTYP6A: X
+  TRTTYP6I: X(2)
+  TRTYPD6L: S9(4)
+  TRTYPD6F: X
+  TRTYPD6A: X
+  TRTYPD6I: X(50)
+  TRTSEL7L: S9(4)
+  TRTSEL7F: X
+  TRTSEL7A: X
+  TRTSEL7I: X(1)
+  TRTTYP7L: S9(4)
+  TRTTYP7F: X
+  TRTTYP7A: X
+  TRTTYP7I: X(2)
+  TRTYPD7L: S9(4)
+  TRTYPD7F: X
+  TRTYPD7A: X
+  TRTYPD7I: X(50)
+  TRTSELAL: S9(4)
+  TRTSELAF: X
+  TRTSELAA: X
+  TRTSELAI: X(1)
+  TRTTYPAL: S9(4)
+  TRTTYPAF: X
+  TRTTYPAA: X
+  TRTTYPAI: X(2)
+  TRTDSCAL: S9(4)
+  TRTDSCAF: X
+  TRTDSCAA: X
+  TRTDSCAI: X(50)
+  INFOMSGL: S9(4)
+  INFOMSGF: X
+  INFOMSGA: X
+  INFOMSGI: X(45)
+  ERRMSGL: S9(4)
+  ERRMSGF: X
+  ERRMSGA: X
+  ERRMSGI: X(78)
+  BUTNF02L: S9(4)
+  BUTNF02F: X
+  BUTNF02A: X
+  BUTNF02I: X(7)
+  BUTNF03L: S9(4)
+  BUTNF03F: X
+  BUTNF03A: X
+  BUTNF03I: X(7)
+  BUTNF07L: S9(4)
+  BUTNF07F: X
+  BUTNF07A: X
+  BUTNF07I: X(10)
+  BUTNF08L: S9(4)
+  BUTNF08F: X
+  BUTNF08A: X
+  BUTNF08I: X(10)
+  BUTNF10L: S9(4)
+  BUTNF10F: X
+  BUTNF10A: X
+  BUTNF10I: X(8)
+}
+
+class CTRTLIAO {
+  TRNNAMEC: X
+  TRNNAMEP: X
+  TRNNAMEH: X
+  TRNNAMEV: X
+  TRNNAMEO: X(4)
+  TITLE01C: X
+  TITLE01P: X
+  TITLE01H: X
+  TITLE01V: X
+  TITLE01O: X(40)
+  CURDATEC: X
+  CURDATEP: X
+  CURDATEH: X
+  CURDATEV: X
+  CURDATEO: X(8)
+  PGMNAMEC: X
+  PGMNAMEP: X
+  PGMNAMEH: X
+  PGMNAMEV: X
+  PGMNAMEO: X(8)
+  TITLE02C: X
+  TITLE02P: X
+  TITLE02H: X
+  TITLE02V: X
+  TITLE02O: X(40)
+  CURTIMEC: X
+  CURTIMEP: X
+  CURTIMEH: X
+  CURTIMEV: X
+  CURTIMEO: X(8)
+  PAGENOC: X
+  PAGENOP: X
+  PAGENOH: X
+  PAGENOV: X
+  PAGENOO: X(3)
+  TRTYPEC: X
+  TRTYPEP: X
+  TRTYPEH: X
+  TRTYPEV: X
+  TRTYPEO: X(2)
+  TRDESCC: X
+  TRDESCP: X
+  TRDESCH: X
+  TRDESCV: X
+  TRDESCO: X(50)
+  TRTSEL1C: X
+  TRTSEL1P: X
+  TRTSEL1H: X
+  TRTSEL1V: X
+  TRTSEL1O: X(1)
+  TRTTYP1C: X
+  TRTTYP1P: X
+  TRTTYP1H: X
+  TRTTYP1V: X
+  TRTTYP1O: X(2)
+  TRTYPD1C: X
+  TRTYPD1P: X
+  TRTYPD1H: X
+  TRTYPD1V: X
+  TRTYPD1O: X(50)
+  TRTSEL2C: X
+  TRTSEL2P: X
+  TRTSEL2H: X
+  TRTSEL2V: X
+  TRTSEL2O: X(1)
+  TRTTYP2C: X
+  TRTTYP2P: X
+  TRTTYP2H: X
+  TRTTYP2V: X
+  TRTTYP2O: X(2)
+  TRTYPD2C: X
+  TRTYPD2P: X
+  TRTYPD2H: X
+  TRTYPD2V: X
+  TRTYPD2O: X(50)
+  TRTSEL3C: X
+  TRTSEL3P: X
+  TRTSEL3H: X
+  TRTSEL3V: X
+  TRTSEL3O: X(1)
+  TRTTYP3C: X
+  TRTTYP3P: X
+  TRTTYP3H: X
+  TRTTYP3V: X
+  TRTTYP3O: X(2)
+  TRTYPD3C: X
+  TRTYPD3P: X
+  TRTYPD3H: X
+  TRTYPD3V: X
+  TRTYPD3O: X(50)
+  TRTSEL4C: X
+  TRTSEL4P: X
+  TRTSEL4H: X
+  TRTSEL4V: X
+  TRTSEL4O: X(1)
+  TRTTYP4C: X
+  TRTTYP4P: X
+  TRTTYP4H: X
+  TRTTYP4V: X
+  TRTTYP4O: X(2)
+  TRTYPD4C: X
+  TRTYPD4P: X
+  TRTYPD4H: X
+  TRTYPD4V: X
+  TRTYPD4O: X(50)
+  TRTSEL5C: X
+  TRTSEL5P: X
+  TRTSEL5H: X
+  TRTSEL5V: X
+  TRTSEL5O: X(1)
+  TRTTYP5C: X
+  TRTTYP5P: X
+  TRTTYP5H: X
+  TRTTYP5V: X
+  TRTTYP5O: X(2)
+  TRTYPD5C: X
+  TRTYPD5P: X
+  TRTYPD5H: X
+  TRTYPD5V: X
+  TRTYPD5O: X(50)
+  TRTSEL6C: X
+  TRTSEL6P: X
+  TRTSEL6H: X
+  TRTSEL6V: X
+  TRTSEL6O: X(1)
+  TRTTYP6C: X
+  TRTTYP6P: X
+  TRTTYP6H: X
+  TRTTYP6V: X
+  TRTTYP6O: X(2)
+  TRTYPD6C: X
+  TRTYPD6P: X
+  TRTYPD6H: X
+  TRTYPD6V: X
+  TRTYPD6O: X(50)
+  TRTSEL7C: X
+  TRTSEL7P: X
+  TRTSEL7H: X
+  TRTSEL7V: X
+  TRTSEL7O: X(1)
+  TRTTYP7C: X
+  TRTTYP7P: X
+  TRTTYP7H: X
+  TRTTYP7V: X
+  TRTTYP7O: X(2)
+  TRTYPD7C: X
+  TRTYPD7P: X
+  TRTYPD7H: X
+  TRTYPD7V: X
+  TRTYPD7O: X(50)
+}
+
+CTRTLIAO --|> CTRTLIAI
+```
+
+
+ 
+
+ 
+
+ 
