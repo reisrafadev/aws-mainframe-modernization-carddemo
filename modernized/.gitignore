@@ -1,0 +1,5 @@
+backend/target/
+backend/batch-output/
+frontend/node_modules/
+frontend/dist/
+*.log
